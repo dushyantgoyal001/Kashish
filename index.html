@@ -31,9 +31,9 @@ main{position:relative;z-index:1}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(3.5rem,9vw,6rem) 1.5rem clamp(2.5rem,6vw,4rem)}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.8rem,10vw,6rem);line-height:1.05;letter-spacing:.01em;
   background:linear-gradient(180deg,#f3ecdc,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.photo{position:relative;width:min(74vw,360px);aspect-ratio:3/4;margin:clamp(2rem,6vw,3.5rem) 0;border-radius:200px 200px 6px 6px}
+.photo{position:relative;width:min(74vw,360px);aspect-ratio:3/4;margin:clamp(2rem,6vw,3.5rem) 0;border-radius:6px}
 .photo::before{content:"";position:absolute;inset:-28px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(183,166,214,.35),rgba(200,170,110,.10) 60%,transparent);filter:blur(24px)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;border:1px solid rgba(200,170,110,.45);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.photo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:inherit;border:1px solid rgba(200,170,110,.45);box-shadow:0 30px 80px rgba(0,0,0,.6)}
 
 /* Entrance */
 .rise{opacity:0;transform:translateY(22px);transition:opacity 1.2s ease,transform 1.2s ease}
