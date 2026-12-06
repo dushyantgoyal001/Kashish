@@ -194,14 +194,15 @@ function sparkle() {
     an.fftSize = 512;
     ac.createMediaStreamSource(stream).connect(an);
     addEventListener('pointerdown', () => ac.resume());
-    let run = 0;
+    let run = 0; const armAt = performance.now() + 2000;
     (function loop() {
-      if (lit) {
+      const r = cake.getBoundingClientRect();
+      if (lit && r.top < innerHeight*.6 && r.bottom > innerHeight*.4 && performance.now() > armAt) {
         an.getByteTimeDomainData(buf);
         let sum = 0;
         for (const v of buf) sum += ((v - 128)/128)**2;
-        run = Math.sqrt(sum/buf.length) > .18 ? run + 1 : 0;
-        if (run > 6) { run = 0; blow(); }
+        run = Math.sqrt(sum/buf.length) > .22 ? run + 1 : 0;
+        if (run > 12) { run = 0; blow(); }
       }
       requestAnimationFrame(loop);
     })();
