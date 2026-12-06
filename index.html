@@ -46,23 +46,6 @@ h2 em{font-family:var(--script);font-style:normal;color:var(--gold)}
 #hero>:nth-child(2){animation-delay:.15s}#hero>:nth-child(3){animation-delay:.3s}#hero>:nth-child(4){animation-delay:.45s}
 @keyframes enter{from{opacity:0;transform:translateY(30px) scale(.97)}}
 
-/* Message */
-.letter{background:rgba(255,255,255,.65);backdrop-filter:blur(6px);border:1px solid rgba(201,162,75,.4);border-radius:24px;padding:clamp(1.5rem,5vw,3rem);box-shadow:0 12px 40px rgba(169,149,214,.25)}
-.letter p{margin-bottom:1.1rem;font-size:1.02rem}
-.letter .sign{font-family:var(--script);font-size:1.8rem;color:var(--gold);text-align:right;margin:0}
-
-/* Cards */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
-.card{background:rgba(255,255,255,.7);border-radius:20px;padding:1.6rem;text-align:center;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(239,159,184,.3);transition:transform .3s,box-shadow .3s;cursor:pointer}
-.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 30px rgba(169,149,214,.4)}
-.card .ico{font-size:2.4rem;display:inline-block;animation:bob 3s ease-in-out infinite}
-.card:nth-child(even) .ico{animation-delay:-1.5s}
-@keyframes bob{50%{transform:translateY(-8px) rotate(8deg)}}
-.card h3{font-size:1.5rem;margin:.4rem 0}
-.card p{font-size:.92rem;color:var(--ink-soft)}
-.card .extra{max-height:0;overflow:hidden;opacity:0;transition:.4s;font-style:italic;color:var(--lavender-deep);font-size:.9rem}
-.card.open .extra{max-height:120px;opacity:1;margin-top:.6rem}
-
 /* Cake */
 #surprise{text-align:center}
 .cake{position:relative;width:220px;height:230px;margin:0 auto 2rem}
@@ -94,32 +77,6 @@ footer{text-align:center;padding:2rem;color:var(--ink-soft);font-size:.85rem;pos
   <h1>Happy Birthday, Kashish!</h1>
   <p class="sub">To my forever partner in crime, my first best friend and my favourite sister.</p>
   <div class="frame"><img src="kashish.jpg" alt="Kashish smiling, with two little parrots perched on her" width="1444" height="1924"></div>
-  <button class="btn" id="goBtn">A Little Surprise for You</button>
-</section>
-
-<section id="message">
-  <h2 class="reveal">A few words, <em>from me</em></h2>
-  <div class="letter reveal">
-    <p>Dear Kashish,</p>
-    <p>I still remember when we used to fight over the silliest things: the remote, the front seat, who got the bigger half. Somehow we always ended up laughing about it ten minutes later. I think that is the whole secret of us.</p>
-    <p>You have been my partner in crime since forever. You know all my embarrassing stories, and you have never once used them against me (okay, maybe a few times, but I deserved it).</p>
-    <p>Through every phase, every bad day and every big decision, you were there. You never made a big deal of it. You just showed up. That kind of support is rare, and I never take it for granted.</p>
-    <p>Look at you now, smiling with birds on your shoulder like it is the most normal thing in the world. That is you: warm, fearless, and a little bit magical. I am proud of who you are.</p>
-    <p>I might not say it enough, so here it is on the internet where you cannot roll your eyes in real time: thank you for being my sister. Happy Birthday!</p>
-    <p class="sign">Your brother ♡</p>
-  </div>
-</section>
-
-<section id="moments">
-  <h2 class="reveal">Things I love <em>about you</em></h2>
-  <div class="cards">
-    <div class="card reveal" tabindex="0"><span class="ico">🦜</span><h3>Your warmth</h3><p>Even birds feel safe around you.</p><p class="extra">Tap-worthy proof: two parrots, zero hesitation.</p></div>
-    <div class="card reveal" tabindex="0"><span class="ico">😄</span><h3>Your smile</h3><p>It fixes my worst days without trying.</p><p class="extra">Please never stop doing that.</p></div>
-    <div class="card reveal" tabindex="0"><span class="ico">🥊</span><h3>Our fights</h3><p>Loud, dramatic, and forgotten by dinner.</p><p class="extra">Still not giving back that blanket, though.</p></div>
-    <div class="card reveal" tabindex="0"><span class="ico">🤝</span><h3>Your support</h3><p>You back me up even when I am wrong.</p><p class="extra">And then you tell me I was wrong. Perfect.</p></div>
-    <div class="card reveal" tabindex="0"><span class="ico">🍫</span><h3>Childhood</h3><p>Snacks, secrets and plans that never worked.</p><p class="extra">Best team ever. Worst plans ever.</p></div>
-    <div class="card reveal" tabindex="0"><span class="ico">🌟</span><h3>Your future</h3><p>I cannot wait to see what you do next.</p><p class="extra">I will be in the front row. Loudly.</p></div>
-  </div>
 </section>
 
 <section id="surprise">
@@ -157,14 +114,6 @@ if (!still) setInterval(() => {
 // Scroll reveal
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-// Buttons
-$('#goBtn').onclick = () => { $('#message').scrollIntoView({behavior:'smooth'}); burst(60); };
-document.querySelectorAll('.card').forEach(c => {
-  const t = () => c.classList.toggle('open');
-  c.onclick = t;
-  c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } };
-});
 
 // Confetti
 const cv = $('#confetti'), ctx = cv.getContext('2d');
