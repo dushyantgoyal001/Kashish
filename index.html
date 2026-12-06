@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Kashish!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Theme: edit colours here ---------- */
+:root{
+  --blush:#f8d7e0; --blush-deep:#ef9fb8; --lavender:#d9cdf2; --lavender-deep:#a995d6;
+  --cream:#fff8ee; --gold:#c9a24b; --ink:#4a3a4f; --ink-soft:#7d6b84;
+  --serif:'Cormorant Garamond',Georgia,serif; --script:'Dancing Script',cursive; --sans:'Poppins',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);line-height:1.7;background:linear-gradient(160deg,var(--cream),var(--blush) 45%,var(--lavender));background-attachment:fixed;overflow-x:hidden}
+section{position:relative;z-index:1;padding:clamp(3.5rem,9vw,7rem) 1.25rem;max-width:1000px;margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
+h2{font-size:clamp(2rem,6vw,3.2rem);text-align:center;margin-bottom:2.5rem}
+h2 em{font-family:var(--script);font-style:normal;color:var(--gold)}
+#floaters{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.float{position:absolute;bottom:-40px;opacity:.55;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.25rem}
+#hero h1{font-size:clamp(2.6rem,9vw,5.2rem);background:linear-gradient(90deg,#b5739b,var(--gold),#8a74c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,3.4vw,1.6rem);max-width:34rem;color:var(--ink-soft)}
+.frame{position:relative;width:min(78vw,340px);aspect-ratio:3/4;padding:10px;border-radius:200px 200px 24px 24px;background:linear-gradient(145deg,#f3dc9c,var(--gold),#f3dc9c);box-shadow:0 20px 50px rgba(169,149,214,.45)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block;border-radius:192px 192px 16px 16px}
+.frame::after{content:"✨";position:absolute;top:8%;right:-6%;font-size:2rem;animation:twinkle 2s ease-in-out infinite}
+.frame::before{content:"💖";position:absolute;bottom:6%;left:-7%;font-size:2rem;animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.3) rotate(12deg)}}
+.btn{font:500 1rem var(--sans);border:0;cursor:pointer;color:#fff;padding:.9rem 2rem;border-radius:99px;background:linear-gradient(135deg,var(--blush-deep),var(--lavender-deep));box-shadow:0 8px 20px rgba(169,149,214,.5);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:disabled{opacity:.6;cursor:default;transform:none}
+
+/* Reveal on scroll + hero entrance */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+#hero>*{animation:enter 1.1s both}
+#hero>:nth-child(2){animation-delay:.15s}#hero>:nth-child(3){animation-delay:.3s}#hero>:nth-child(4){animation-delay:.45s}
+@keyframes enter{from{opacity:0;transform:translateY(30px) scale(.97)}}
+
+/* Message */
+.letter{background:rgba(255,255,255,.65);backdrop-filter:blur(6px);border:1px solid rgba(201,162,75,.4);border-radius:24px;padding:clamp(1.5rem,5vw,3rem);box-shadow:0 12px 40px rgba(169,149,214,.25)}
+.letter p{margin-bottom:1.1rem;font-size:1.02rem}
+.letter .sign{font-family:var(--script);font-size:1.8rem;color:var(--gold);text-align:right;margin:0}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem}
+.card{background:rgba(255,255,255,.7);border-radius:20px;padding:1.6rem;text-align:center;border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(239,159,184,.3);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 30px rgba(169,149,214,.4)}
+.card .ico{font-size:2.4rem;display:inline-block;animation:bob 3s ease-in-out infinite}
+.card:nth-child(even) .ico{animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-8px) rotate(8deg)}}
+.card h3{font-size:1.5rem;margin:.4rem 0}
+.card p{font-size:.92rem;color:var(--ink-soft)}
+.card .extra{max-height:0;overflow:hidden;opacity:0;transition:.4s;font-style:italic;color:var(--lavender-deep);font-size:.9rem}
+.card.open .extra{max-height:120px;opacity:1;margin-top:.6rem}
+
+/* Cake */
+#surprise{text-align:center}
+.cake{position:relative;width:220px;height:230px;margin:0 auto 2rem}
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+.l1{bottom:0;width:220px;height:80px;background:linear-gradient(var(--blush-deep),#e684a4)}
+.l2{bottom:80px;width:160px;height:70px;background:linear-gradient(var(--lavender),var(--lavender-deep))}
+.l2::before,.l1::before{content:"";position:absolute;top:0;left:0;right:0;height:18px;border-radius:14px 14px 40px 40px;background:var(--cream)}
+.candles{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);display:flex;gap:22px}
+.candle{position:relative;width:10px;height:42px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff 0 6px,var(--blush-deep) 6px 12px)}
+.flame{position:absolute;top:-22px;left:50%;width:14px;height:22px;margin-left:-7px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff6c8,#ffc84a 60%,#ff8a3d);box-shadow:0 0 18px 6px rgba(255,200,74,.7);animation:flicker .3s ease-in-out infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:scale(1.08,.94) rotate(3deg)}}
+.out .flame{animation:none;opacity:0;transform:scale(0);transition:.5s}
+.out .candle::after{content:"";position:absolute;top:-70px;left:3px;width:4px;height:50px;background:linear-gradient(rgba(150,150,150,.6),transparent);filter:blur(3px);animation:smoke 2s forwards}
+@keyframes smoke{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-40px)}}
+#wish{min-height:8rem;margin-top:2rem;opacity:0;transition:opacity 1s}
+#wish.show{opacity:1}
+#wish .big{font-family:var(--script);font-size:clamp(2rem,7vw,3.2rem);color:var(--gold)}
+#wish .final{font-family:var(--serif);font-size:clamp(1.2rem,4vw,1.7rem);max-width:34rem;margin:1rem auto 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+footer{text-align:center;padding:2rem;color:var(--ink-soft);font-size:.85rem;position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="floaters" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<section id="hero">
+  <h1>Happy Birthday, Kashish!</h1>
+  <p class="sub">To my forever partner in crime, my first best friend and my favourite sister.</p>
+  <div class="frame"><img src="kashish.jpg" alt="Kashish smiling, with two little parrots perched on her" width="1444" height="1924"></div>
+  <button class="btn" id="goBtn">A Little Surprise for You</button>
+</section>
+
+<section id="message">
+  <h2 class="reveal">A few words, <em>from me</em></h2>
+  <div class="letter reveal">
+    <p>Dear Kashish,</p>
+    <p>I still remember when we used to fight over the silliest things: the remote, the front seat, who got the bigger half. Somehow we always ended up laughing about it ten minutes later. I think that is the whole secret of us.</p>
+    <p>You have been my partner in crime since forever. You know all my embarrassing stories, and you have never once used them against me (okay, maybe a few times, but I deserved it).</p>
+    <p>Through every phase, every bad day and every big decision, you were there. You never made a big deal of it. You just showed up. That kind of support is rare, and I never take it for granted.</p>
+    <p>Look at you now, smiling with birds on your shoulder like it is the most normal thing in the world. That is you: warm, fearless, and a little bit magical. I am proud of who you are.</p>
+    <p>I might not say it enough, so here it is on the internet where you cannot roll your eyes in real time: thank you for being my sister. Happy Birthday!</p>
+    <p class="sign">Your brother ♡</p>
+  </div>
+</section>
+
+<section id="moments">
+  <h2 class="reveal">Things I love <em>about you</em></h2>
+  <div class="cards">
+    <div class="card reveal" tabindex="0"><span class="ico">🦜</span><h3>Your warmth</h3><p>Even birds feel safe around you.</p><p class="extra">Tap-worthy proof: two parrots, zero hesitation.</p></div>
+    <div class="card reveal" tabindex="0"><span class="ico">😄</span><h3>Your smile</h3><p>It fixes my worst days without trying.</p><p class="extra">Please never stop doing that.</p></div>
+    <div class="card reveal" tabindex="0"><span class="ico">🥊</span><h3>Our fights</h3><p>Loud, dramatic, and forgotten by dinner.</p><p class="extra">Still not giving back that blanket, though.</p></div>
+    <div class="card reveal" tabindex="0"><span class="ico">🤝</span><h3>Your support</h3><p>You back me up even when I am wrong.</p><p class="extra">And then you tell me I was wrong. Perfect.</p></div>
+    <div class="card reveal" tabindex="0"><span class="ico">🍫</span><h3>Childhood</h3><p>Snacks, secrets and plans that never worked.</p><p class="extra">Best team ever. Worst plans ever.</p></div>
+    <div class="card reveal" tabindex="0"><span class="ico">🌟</span><h3>Your future</h3><p>I cannot wait to see what you do next.</p><p class="extra">I will be in the front row. Loudly.</p></div>
+  </div>
+</section>
+
+<section id="surprise">
+  <h2 class="reveal">Make a wish, <em>Kashish</em></h2>
+  <div class="cake reveal" id="cake" aria-label="Birthday cake with three candles">
+    <div class="candles"><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div><div class="candle"><div class="flame"></div></div></div>
+    <div class="layer l2"></div><div class="layer l1"></div>
+  </div>
+  <button class="btn" id="blowBtn">Blow out the candles 🕯️</button>
+  <div id="wish" aria-live="polite">
+    <div class="big">Happy Birthday, Kashish! 🎉</div>
+    <p class="final">No matter how old we get, you'll always be my little sister. Love you, Kashish!</p>
+  </div>
+</section>
+<footer>Made with love, just for you ♡</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Floating hearts and sparkles (capped, self-removing)
+const floaters = $('#floaters'), icons = ['💗','✨','💜','🤍','⭐'];
+if (!still) setInterval(() => {
+  if (document.hidden) return;
+  const e = document.createElement('span');
+  e.className = 'float';
+  e.textContent = icons[Math.floor(Math.random()*icons.length)];
+  e.style.left = Math.random()*100 + 'vw';
+  e.style.fontSize = 14 + Math.random()*20 + 'px';
+  e.style.animationDuration = 9 + Math.random()*9 + 's';
+  floaters.append(e);
+  setTimeout(() => e.remove(), 19000);
+}, 700);
+
+// Scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Buttons
+$('#goBtn').onclick = () => { $('#message').scrollIntoView({behavior:'smooth'}); burst(60); };
+document.querySelectorAll('.card').forEach(c => {
+  const t = () => c.classList.toggle('open');
+  c.onclick = t;
+  c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t(); } };
+});
+
+// Confetti
+const cv = $('#confetti'), ctx = cv.getContext('2d');
+let bits = [], raf;
+const fit = () => { cv.width = innerWidth; cv.height = innerHeight; };
+fit(); addEventListener('resize', fit);
+const colors = ['#ef9fb8','#a995d6','#c9a24b','#f8d7e0','#d9cdf2','#fff'];
+function burst(n) {
+  if (still) return;
+  for (let i = 0; i < n; i++) bits.push({x:innerWidth/2, y:innerHeight*.55, vx:(Math.random()-.5)*16, vy:-Math.random()*16-4, s:5+Math.random()*7, r:Math.random()*6, c:colors[i%colors.length], life:150});
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  bits = bits.filter(b => b.life-- > 0);
+  for (const b of bits) {
+    b.vy += .35; b.x += b.vx; b.y += b.vy; b.r += .2;
+    ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c; ctx.globalAlpha = Math.min(1, b.life/40);
+    ctx.fillRect(-b.s/2, -b.s/4, b.s, b.s/2); ctx.restore();
+  }
+  raf = bits.length ? requestAnimationFrame(tick) : (ctx.clearRect(0, 0, cv.width, cv.height), null);
+}
+
+// Candles
+$('#blowBtn').onclick = e => {
+  $('#cake').classList.add('out');
+  e.target.disabled = true; e.target.textContent = 'Wish made! 💫';
+  $('#wish').classList.add('show');
+  burst(160); setTimeout(() => burst(120), 500);
+  setTimeout(() => $('#wish').scrollIntoView({behavior:'smooth', block:'center'}), 400);
+};
+</script>
+</body>
+</html>
