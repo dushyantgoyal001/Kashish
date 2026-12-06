@@ -104,12 +104,12 @@ const tiers = [
   {w:44, e:11, h:15, b:3,    c:'var(--sponge)', pearls:true},
   {w:28, e:7,  h:13, b:14.5, c:'var(--berry)',  candles:true},
 ];
-const drips = (w, e) => Array.from({length:Math.round(w/3.4)}, (_, i, a) => {
-  const f = -.9 + 1.8*i/(a.length - 1);
+const drips = (w, e) => { const n = Math.round(w/3.4); return Array.from({length:n}, (_, i) => {
+  const f = -.9 + 1.8*i/(n - 1);
   const top = e/2*Math.sqrt(1 - f*f) + 1.2;
   const h = 1.6 + Math.random()*2.6;
   return `<i class="drip" style="left:${u(w/2 + f*w/2 - .9)};top:${u(top)};width:${u(1.8)};height:${u(h)}"></i>`;
-}).join('');
+}).join(''); };
 const pearls = (w, e) => Array.from({length:14}, (_, i) => {
   const a = Math.PI*(.08 + .84*i/13);
   return `<i class="pearl" style="left:${u(w/2 + Math.cos(a)*w/2*.97 - .9)};top:${u(Math.sin(a)*e/2*.97 + e/2 + 2.4)};width:${u(1.8)};height:${u(1.8)}"></i>`;
